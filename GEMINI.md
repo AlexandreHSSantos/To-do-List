@@ -34,9 +34,9 @@ O repositório preserva duas fases da evolução e utiliza *branches* com propó
    * **Fases e ponto exato de parada:**
      * ✅ **Aula 0 (Concluída anteriormente):** Arquitetura em 3 camadas (Front-end ↔ Flask via HTTP/JSON ↔ Banco de Dados), por que o navegador não acessa o banco diretamente e os 4 verbos HTTP do CRUD (`POST`, `GET`, `PATCH`/`PUT`, `DELETE`).
      * 🔜 **Fase 1 — HTML Limpo + CSS Essencial *(branch `fase-1-html-css` — em andamento)*:**
-       * **Aula 1 (Atual):** Revisão e completude do `To-do-List_Site/index.html` (corrigir `<link>` dentro do botão para `<img>`, padronizar `id`s sem espaços em `kebab-case`, completar `<form id="form-tarefa">` com `<input>` e botão, adicionar `id`s nos botões do timer, preencher `<nav class="navegacao-inferior">` com os 3 botões de aba e conectar `<script src="Scripts.js" defer></script>`).
-       * **Aula 2:** Reset CSS, Box Model e variáveis `:root` no `CSS/Styles.css`.
-       * **Aula 3:** Layout com Flexbox (cabeçalho, controles do timer, barra inferior) e CSS Grid (Timer + Tarefas lado a lado no desktop e empilhado no mobile via `@media`).
+       * ✅ **Aula 1 (Concluída):** Revisão e completude do `To-do-List_Site/index.html` (ícone `<img>`, `id`s em `kebab-case`, botões do timer, formulário de tarefas, `<nav>` com `data-aba` e `<script defer>` — faltando apenas remover um `</form>` duplicado na linha 43).
+       * 🔜 **Aula 2 (Atual):** Reset CSS, Box Model, variáveis `:root`, estilo base do `body`, visibilidade de abas (`.aba` / `.aba.ativa`) e visual dos cartões (`.cartao`) no `CSS/Styles.css`.
+       * ⏳ **Aula 3:** Layout com Flexbox (cabeçalho, controles do timer, barra inferior) e CSS Grid (Timer + Tarefas lado a lado no desktop e empilhado no mobile via `@media`).
      * ⏳ **Fase 2 — JavaScript Básico:** DOM, eventos (`addEventListener`), troca de abas, CRUD de tarefas na memória do JS e cronômetro Pomodoro (`setInterval`/`clearInterval`).
      * ⏳ **Fase 3 — Back-end Básico com Flask:** `.gitignore`, pasta `backend/`, `.venv`, servidor `/api/status` e rotas REST `/api/tarefas` em memória.
      * ⏳ **Fase 4 — Integração Front-end ↔ Back-end:** `flask-cors`, `fetch()` com `async/await` no `Scripts.js` e inspeção na aba *Network* do DevTools.

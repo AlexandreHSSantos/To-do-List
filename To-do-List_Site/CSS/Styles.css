@@ -1,18 +1,21 @@
+/* 1. RESET E BOX MODEL */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;   
 }
 
+/* 2. VARIÁVEIS DE CORES E MEDIDAS */
 :root {
     --cor-fundo: #D49A89;
-    --cor-cartao: #587bdd;
+    --cor-cartao: #ec6a00;
     --cor-destaque: #A65A48;
     --cor-texto: #2E2D33;
-    --cor-texto-suave: #6B6662;
+    --cor-texto-suave: #5c5147;
     --raio-borda: 16px;
 }
 
+/* 3. ESTILO GLOBAL DA PÁGINA */
 body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: var(--cor-fundo);
@@ -21,6 +24,7 @@ body {
     padding-bottom: 80px;
 }
 
+/* 4. CONTROLE DAS ABAS */
 .aba {
     display: none;
 }
@@ -29,6 +33,7 @@ body {
     display: block;
 }
 
+/* 5. CARTÕES E VISOR DO TIMER */
 .cartao {
     background-color: var(--cor-cartao);
     border-radius: var(--raio-borda);
@@ -40,4 +45,90 @@ body {
     font-size: 4rem;
     font-weight: 700;
     margin: 16px 0;
+}
+
+/* 6. CABEÇALHO E ÁREA PRINCIPAL CENTRALIZADA */
+.cabecalho, main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 7. GRID DA ABA PRINCIPAL (TIMER + TAREFAS LADO A LADO) */
+#aba-principal.ativa {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+#cartao-timer {
+    text-align: center;
+}
+
+/* 8. BOTÕES E FORMULÁRIO COM FLEXBOX */
+.botoes-timer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+#form-tarefa {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+#input-tarefa {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #DDD;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600px;
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.tema-botao {
+    background-color: var(--cor-cartao);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+}
+
+/* 9. BARRA DE NAVEGAÇÃO INFERIOR FIXA */
+.navegacao-inferior {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-cartao);
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.btn-nav {
+    background-color: transparent;
+    color: var(--cor-texto-suave);
 }

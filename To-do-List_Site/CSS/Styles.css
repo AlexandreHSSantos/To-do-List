@@ -6,7 +6,7 @@
 
 :root {
     --cor-fundo: #D49A89;
-    --cor-cartao: #929229;
+    --cor-cartao: #587bdd;
     --cor-destaque: #A65A48;
     --cor-texto: #2E2D33;
     --cor-texto-suave: #6B6662;
@@ -33,7 +33,7 @@ body {
     background-color: var(--cor-cartao);
     border-radius: var(--raio-borda);
     padding: 24px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.15);
 }
 
 #visor-timer {

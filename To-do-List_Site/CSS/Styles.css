@@ -7,8 +7,8 @@
 
 /* 2. VARIÁVEIS DE CORES E MEDIDAS */
 :root {
-    --cor-fundo: #D49A89;
-    --cor-cartao: #ec6a00;
+    --cor-fundo: #964618;
+    --cor-cartao: #e7eaf7;
     --cor-destaque: #A65A48;
     --cor-texto: #2E2D33;
     --cor-texto-suave: #5c5147;
@@ -131,4 +131,16 @@ button:hover {
 .btn-nav {
     background-color: transparent;
     color: var(--cor-texto-suave);
+}
+
+.btn-nav.ativa {
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+}
+
+/* 10. RESPONSIVIDADE (CELULAR / TELA ESTREITA) */
+@media (max-width: 768px) {
+    #aba-principal.ativa {
+        grid-template-columns: 1fr;
+    }
 }

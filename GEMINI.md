@@ -33,11 +33,14 @@ O repositório preserva duas fases da evolução e utiliza *branches* com propó
    * **Objetivo:** Aprender os fundamentos reais de **CSS + JavaScript + Flask + Banco de Dados (SQLite → Supabase/PostgreSQL)** construindo o **To Do Focus** de verdade sobre o HTML que o Alex já escreveu — sem "código no escuro".
    * **Fases e ponto exato de parada:**
      * ✅ **Aula 0 (Concluída anteriormente):** Arquitetura em 3 camadas (Front-end ↔ Flask via HTTP/JSON ↔ Banco de Dados), por que o navegador não acessa o banco diretamente e os 4 verbos HTTP do CRUD (`POST`, `GET`, `PATCH`/`PUT`, `DELETE`).
-     * 🔜 **Fase 1 — HTML Limpo + CSS Essencial *(branch `fase-1-html-css` — em andamento)*:**
-       * ✅ **Aula 1 (Concluída):** Revisão e completude do `To-do-List_Site/index.html` (ícone `<img>`, `id`s em `kebab-case`, botões do timer, formulário de tarefas, `<nav>` com `data-aba` e `<script defer>`).
-       * ✅ **Aula 2 (Concluída):** Reset CSS (`box-sizing: border-box`), Box Model, variáveis `:root`, controle de abas (`.aba` / `.aba.ativa`), cartões (`.cartao`), `box-shadow` e diferença entre seletores `.` (classe) e `#` (ID) no `CSS/Styles.css`.
-       * 🔜 **Aula 3 (Atual):** Layout com **Flexbox** (cabeçalho, botões do timer, formulário, barra de navegação inferior fixa), **CSS Grid** (Timer + Tarefas lado a lado em `1.6fr 1fr`), estilização de botões/inputs e responsividade mobile via `@media`.
-     * ⏳ **Fase 2 — JavaScript Básico:** DOM, eventos (`addEventListener`), troca de abas, CRUD de tarefas na memória do JS e cronômetro Pomodoro (`setInterval`/`clearInterval`).
+     * ✅ **Fase 1 — HTML Limpo + CSS Essencial *(branch `fase-1-html-css` — concluída!)*:**
+       * ✅ **Aula 1:** Revisão e completude do `To-do-List_Site/index.html` (`<img>`, `id`s em `kebab-case`, botões do timer, `<form id="form-tarefa">` com `required`, `<nav>` com `data-aba` e `<script defer>`).
+       * ✅ **Aula 2:** Reset CSS (`box-sizing: border-box`), Box Model, variáveis `:root`, controle de abas (`.aba` / `.aba.ativa`), `.cartao`, `box-shadow` (coordenadas X/Y/blur/cor) e seletores `#` vs `.` no `CSS/Styles.css`.
+       * ✅ **Aula 3:** Layout com **Flexbox**, **CSS Grid (`1.6fr 1fr`, `align-items: start`)**, unidades `rem`, `:hover`, barra inferior fixa (`position: fixed`) e responsividade mobile via `@media` (falta apenas corrigir `font-weight: 600px` → `600` na linha 101 e fazer commit/push do checkpoint).
+     * 🔜 **Fase 2 — JavaScript Básico *(próximo passo)*:**
+       * **Aula 1:** Selecionar elementos do DOM (`getElementById`, `querySelectorAll`) e eventos (`addEventListener`) para fazer a troca entre as 3 abas (*Principal*, *Histórico*, *Conta*) funcionar.
+       * **Aula 2:** Arrays, objetos, `evento.preventDefault()` no `<form>` e criação dinâmica de tarefas (`<li>`) na tela (adicionar, concluir e remover na memória do JS).
+       * **Aula 3:** Cronômetro Pomodoro básico (`setInterval` / `clearInterval`) nos botões Iniciar, Pausar e Zerar.
      * ⏳ **Fase 3 — Back-end Básico com Flask:** `.gitignore`, pasta `backend/`, `.venv`, servidor `/api/status` e rotas REST `/api/tarefas` em memória.
      * ⏳ **Fase 4 — Integração Front-end ↔ Back-end:** `flask-cors`, `fetch()` com `async/await` no `Scripts.js` e inspeção na aba *Network* do DevTools.
      * ⏳ **Fase 5 — Banco de Dados Real & Evolução:** **SQLite** com Python (tabela `tarefas`, CRUD SQL parametrizado contra SQL Injection) → ponte para **PostgreSQL/Supabase** com `.env` → extras (Histórico persistido, Conta, Temas e Som).

@@ -7,11 +7,11 @@
 
 /* 2. VARIÁVEIS DE CORES E MEDIDAS */
 :root {
-    --cor-fundo: #964618;
-    --cor-cartao: #e7eaf7;
-    --cor-destaque: #A65A48;
-    --cor-texto: #2E2D33;
-    --cor-texto-suave: #5c5147;
+    --cor-fundo: #4f665e;
+    --cor-cartao: #d8d9e0;
+    --cor-destaque: #263f39;
+    --cor-texto: #152420;
+    --cor-texto-suave: #203129;
     --raio-borda: 16px;
 }
 

@@ -16,7 +16,7 @@
             <h1>To Do Focus</h1>
             <p>As grandes ações acontecem com pequenos passos</p>
         </div>
-            <button class="tema-botao" id="tema-botao"><img src="favicons/icons8-lista-de-tarefas-cute-color-32.png" alt="Alterar tema" width="24" height="24">
+            <button type="button" class="tema-botao" id="tema-botao"><img src="favicons/icons8-cor-32.png" alt="Alterar tema" width="24" height="24">
             </button>
         </header>
 
@@ -39,9 +39,11 @@
                 </section>
 
                 <section id="cartao-tarefas" class="cartao">
+                    <h2>Suas Tarefas</h2>
+                    <form id="form-tarefa"></form>
                     <input type="text" id="input-tarefa" placeholder="Digite uma nova tarefa..." required>
                     <button type="submit">Adicionar</button>
-                    <form id="form-tarefa"><h2>Suas Tarefas</h2></form>
+                    </form>
                     <ul id="lista-tarefas"></ul>
                 </section>
 
@@ -64,7 +66,7 @@
                         <p>0</p>
                     </div>
                     
-                    <div id="tarefas-concluídas">
+                    <div id="tarefas-concluidas">
                         <p>Tarefas Concluídas</p>
                         <p>0</p>
                     </div>
@@ -74,7 +76,7 @@
                         <p>0%</p>
                     </div>
 
-                    <div id="Sessoes-finalizadas" class="grafico-sessoes">
+                    <div id="sessoes-finalizadas" class="grafico-sessoes">
                         <p>Sessões Finalizadas</p>
                         <button id="limpar-historico">Limpar histórico</button>
                     </div>
@@ -100,7 +102,7 @@
 
         <nav class="navegacao-inferior">
             <button type="button" class="btn-nav ativa" data-aba="aba-principal">Principal</button>
-            <button type="button" class="btn-nav" data-aba="aba-histórico"></button>
+            <button type="button" class="btn-nav" data-aba="aba-historico">Histórico</button>
             <button type="button" class="btn-nav" data-aba="aba-conta">Conta</button>
         </nav>
         <script src="Scripts.js" defer></script>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To Do Focus</title>
+    <link rel="icon" href="imgs/favicons/favicon-32x32.png" type="image/png">
     <link rel="stylesheet" href="CSS/Styles.css">
 </head>
 
@@ -16,14 +17,15 @@
             <h1>To Do Focus</h1>
             <p>As grandes ações acontecem com pequenos passos</p>
         </div>
-            <button class="tema-botao" id="tema-botao"><link rel="shortcut icon" href="favicons/icons8-cor-32.png" type="image/x-icon"></button>
+            <button type="button" class="tema-botao" id="tema-botao"><img src="imgs/favicons/icons8-cor-32.png" alt="Alterar tema" width="24" height="24">
+            </button>
         </header>
 
         <!-- BLOCO 2: CONTEÚDO PRINCIPAL (AS 3 ABAS) -->
 
         <main>
 
-            <section id="aba-principal" class="aba">
+            <section id="aba-principal" class="aba ativa">
 
                 <section id="cartao-timer" class="cartao">
                     <p id="tarefa-ativa">Nenhuma tarefa selecionada</p>
@@ -31,15 +33,18 @@
                     <div id="visor-timer">25:00</div>
 
                     <div class="botoes-timer">
-                        <button>Iniciar</button>
-                        <button>Pausar</button>
-                        <button>Zerar</button>
-
+                        <button type="button" id="btn-iniciar">Iniciar</button>
+                        <button type="button" id="btn-pausar">Pausar</button>       <button type="button" id="btn-zerar">Zerar</button>
                     </div>
+
                 </section>
 
                 <section id="cartao-tarefas" class="cartao">
-                    <form id="form-tarefa"></form>
+                    <h2>Suas Tarefas</h2>
+                    <form id="form-tarefa">
+                    <input type="text" id="input-tarefa" placeholder="Digite uma nova tarefa..." required>
+                    <button type="submit">Adicionar</button>
+                    </form>
                     <ul id="lista-tarefas"></ul>
                 </section>
 
@@ -47,34 +52,34 @@
 
             <section id="aba-historico" class="aba">
 
-                <h1>To Do Focus - Histórico</h1>
+                <h2>To Do Focus - Histórico</h2>
                 <p>Seus dados de estudos</p>
                 
                 <div id="blocos-dados" class="blocos">
 
-                    <div id="minutos focados">
+                    <div id="minutos-focados">
                         <p>Minutos Focados</p>
                         <p>0 min</p>
                     </div> 
 
-                    <div id="ciclos concluidos">
+                    <div id="ciclos-concluidos">
                         <p>Ciclos Concluídos</p>
                         <p>0</p>
                     </div>
                     
-                    <div id="tarefas concluídas">
+                    <div id="tarefas-concluidas">
                         <p>Tarefas Concluídas</p>
                         <p>0</p>
                     </div>
 
-                    <div id="meta diaria">
+                    <div id="meta-diaria">
                         <p>Meta diária</p>
                         <p>0%</p>
                     </div>
 
-                    <div id="Sessoes finalizadas" class="grafico-sessoes">
+                    <div id="sessoes-finalizadas" class="grafico-sessoes">
                         <p>Sessões Finalizadas</p>
-                        <button id="limpar-historico">Limpar histórico</button>
+                        <button type="button" id="limpar-historico">Limpar histórico</button>
                     </div>
 
                 </div>
@@ -83,12 +88,12 @@
 
             <section id="aba-conta" class="aba">
 
-                <h1>To Do Focus - Conta e Configurações</h1>
+                <h2>To Do Focus - Conta e Configurações</h2>
                 <p>Suas melhores configurações para focar</p>
 
                 <div id="configuracao-conta" class="config-conta">
                     <div id="dados-usuario">
-                        <p id="nome">Matheus</p>
+                        <p id="nome">Estudante</p>
                         
                     </div>
                     
@@ -97,7 +102,10 @@
         </main>
 
         <nav class="navegacao-inferior">
-
+            <button type="button" class="btn-nav ativa" data-aba="aba-principal">Principal</button>
+            <button type="button" class="btn-nav" data-aba="aba-historico">Histórico</button>
+            <button type="button" class="btn-nav" data-aba="aba-conta">Conta</button>
         </nav>
+        <script src="Scripts.js" defer></script>
 </body>
 </html>

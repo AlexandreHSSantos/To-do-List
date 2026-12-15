@@ -1,6 +1,6 @@
 # 📋 Dossiê de Contexto Completo — Projeto **To Do Focus**
 
-> **Data de consolidação:** 14 de Dezembro de 2026  
+> **Data de consolidação:** 15 de Dezembro de 2026  
 > **Fundador / Desenvolvedor:** Alexandre Henrique Souza Santos (Alex)  
 > **Repositório GitHub:** `https://github.com/AlexandreHSSantos/To-do-List`  
 > **Finalidade deste documento:** Servir como **fonte única de contexto** para planejamento estratégico, de produto e de negócios no **Gemini + NotebookLM** (sincronizado via **Google Drive**) e para a execução técnica guiada no **Antigravity** (sincronizado via **GitHub** entre PC e notebook).
@@ -68,9 +68,9 @@ O **To Do Focus** deixa de ser apenas um exercício isolado de portfólio e pass
      * **Personalização Visual:** modal flutuante com **12 temas de cores** (7 claros/pastéis e 5 escuros suaves) + notificações **Toast** (sem `alert()`).
 3. **Fase 2 — Reconstrução Manual para Domínio Técnico (Branch `fase-1-html-css` — estado atual):**
    * Para realmente dominar a base de front-end e back-end, o Alex iniciou a construção manual a partir da `main` em um plano de **5 fases (Fatias Verticais)**.
-   * **Concluído até hoje (14/12/2026) na branch `fase-1-html-css`:**
-     * `To-do-List_Site/index.html` (110 linhas): estrutura limpa e corrigida com cabeçalho, 3 abas (`#aba-principal`, `#aba-historico`, `#aba-conta`), cartão do timer (`#visor-timer`, botões `btn-iniciar`, `btn-pausar`, `btn-zerar`), cartão de tarefas (`<form id="form-tarefa">` com `input-tarefa` obrigatório e `<ul id="lista-tarefas">`), blocos de histórico em `kebab-case`, barra inferior com atributos `data-aba` e `<script src="Scripts.js" defer>`.
-     * `To-do-List_Site/CSS/Styles.css` (146 linhas): Reset + `box-sizing: border-box`, variáveis `:root` já personalizadas com nova paleta verde-eucalipto (`--cor-fundo: #4f665e`, `--cor-cartao: #d8d9e0`, `--cor-destaque: #263f39`, `--cor-texto: #152420`, commit `d867f7a`), controle de abas (`.aba` / `.aba.ativa`), cartões com sombra, Flexbox no cabeçalho/timer/formulário/nav, CSS Grid (`1.6fr 1fr`) na aba principal, barra inferior fixa (`position: fixed`) e responsividade mobile (`@media (max-width: 768px)`). *(Pendente apenas 1 micro-ajuste na linha 101: `font-weight: 600px` → `600`.)*
+   * **Concluído até 15/12/2026 na branch `fase-1-html-css` (Cartão `A1` fechado):**
+     * `To-do-List_Site/index.html` (111 linhas): estrutura limpa e corrigida com cabeçalho, favicon PNG (`imgs/favicons/`), 3 abas (`#aba-principal`, `#aba-historico`, `#aba-conta`), cartão do timer (`#visor-timer`, botões `btn-iniciar`, `btn-pausar`, `btn-zerar`), cartão de tarefas (`<form id="form-tarefa">` com `input-tarefa` obrigatório e `<ul id="lista-tarefas">`), blocos de histórico em `kebab-case` (`type="button"` em `#limpar-historico`), barra inferior com atributos `data-aba` e `<script src="Scripts.js" defer>`.
+     * `To-do-List_Site/CSS/Styles.css` (148 linhas): Reset + `box-sizing: border-box`, variáveis `:root` com paleta verde-eucalipto (`--cor-fundo: #4f665e`, `--cor-cartao: #d8d9e0`, `--cor-destaque: #263f39`, `--cor-texto: #152420`, `--cor-texto-fundo: #f2f5f3`), controle de abas (`.aba` / `.aba.ativa`), cartões com sombra, Flexbox no cabeçalho/timer/formulário/nav, CSS Grid (`1.6fr 1fr`) na aba principal, `font-weight: 600` corrigido, barra inferior fixa (`position: fixed`) e responsividade mobile (`@media (max-width: 768px)`).
      * `To-do-List_Site/Scripts.js`: ainda vazio (pronto para a Fase 2 — JavaScript).
      * **Back-end (`backend/`):** ainda não iniciado em código (apenas a teoria da Aula 0 concluída: 3 camadas, HTTP/JSON, CRUD).
 
@@ -84,23 +84,31 @@ O **To Do Focus** deixa de ser apenas um exercício isolado de portfólio e pass
 | **`aprendizado-javascript`** | `afb35c7` | Branch anterior reservada para estudo isolado de JS (espelho da `main`). |
 | **`Teste-Branch-antigravity`** | `a1663d3` | Branch antiga de teste inicial de CSS. |
 
-### 3.3 Modelo de Dados Atual (Base Inicial de Tarefas)
-No protótipo de referência, cada tarefa usa o seguinte contrato JSON:
+### 3.3 Contrato JSON Evoluído para o MVP 1.0 (Consolidado no Cartão `A3`)
+Para suportar os 3 pilares do MVP (planejamento realista com prazo/tag, método de foco adaptável e histórico conectado comparando estimado vs. realizado), cada tarefa segue este contrato JSON unificado entre `localStorage` (Free) e API REST / Supabase (Pro):
 ```json
 {
   "id": "uuid-ou-int",
-  "titulo": "Estudar Cálculo",
+  "titulo": "Revisar Cálculo",
   "tempo_minutos": 25,
+  "tempo_real_minutos": 0,
   "ciclos": 2,
+  "metodo_foco": "pomodoro_25",
+  "prazo": "2026-12-20",
+  "tag": "Cálculo",
   "concluida": false,
   "criado_em": "2026-12-14T15:00:00.000Z"
 }
 ```
-Rotas REST previstas inicialmente:
-* `GET /api/tarefas` — listar tarefas
-* `POST /api/tarefas` — criar tarefa
-* `PATCH /api/tarefas/<id>` — atualizar tarefa (ex.: marcar concluída)
+Valores previstos para `metodo_foco`: `"pomodoro_25"` (25/5), `"bloco_50"` (50/10) e `"livre"` (cronômetro livre / regressivo).
+
+Rotas REST previstas para o back-end Flask (Atividades `F` a `I`):
+* `GET /api/status` — verificação de saúde da API
+* `GET /api/tarefas` — listar tarefas do usuário autenticado
+* `POST /api/tarefas` — criar tarefa (validando travas Free vs. Pro no servidor)
+* `PATCH /api/tarefas/<id>` — atualizar tarefa (conclusão, tempo real, ciclos, prazo, tag)
 * `DELETE /api/tarefas/<id>` — excluir tarefa
+* `GET / POST /api/sessoes` — listar e registrar sessões de foco concluídas no histórico
 
 ---
 
@@ -148,13 +156,15 @@ Para que o planejamento no **Gemini / NotebookLM** leve em conta a realidade de 
 
 ---
 
-## 6. Sugestão de Pautas Iniciais para o Planejamento no Gemini / NotebookLM
+## 6. Decisões Fechadas do Plano de Negócios (MVP 1.0)
 
-Para aproveitar ao máximo este documento ao carregá-lo no NotebookLM/Gemini, vale atacar estas 6 decisões primeiro:
-
-1. **Nicho e Proposta de Valor Única:** Para *quem* exatamente é o To Do Focus (ex.: estudantes universitários/concurseiros, devs, TDAH) e qual dor concreta ele resolve melhor que *Pomofocus*, *TickTick* e *Forest*?
-2. **Definição do MVP Comercial (Versão 1.0 Vendável):** Quais são as 3 a 5 funcionalidades indispensáveis para lançar rápido e conseguir os **primeiros 10 assinantes pagantes** (em vez de passar 1 ano programando sem ninguém usar)?
-3. **Matriz Plano Gratuito vs Plano Pro (Assinatura):** O que fica grátis para atrair usuários organicamente e o que justifica pagar mensal/anual? Qual o preço ideal (mensal + plano anual com desconto)?
-4. **Decisão de Plataforma Inicial (Sequenciamento):** Lançar **Web + PWA (funciona no celular e PC) primeiro** para validar pagamento via Pix/Cartão e depois empacotar para Google Play/App Store, ou já mirar app nativo desde o dia 1?
-5. **Arquitetura Técnica Enxuta (Custo ~R$ 0 no início):** Confirmar stack ideal para 1 desenvolvedor solo em formação (ex.: Front-end Web/PWA + Flask + Supabase PostgreSQL/Auth + gateway Pix/Cartão).
-6. **Canal de Aquisição de Clientes (Com Orçamento Zero):** Como chegar nos primeiros 1.000 usuários gratuitos para converter 100–200 pagantes? (ex.: conteúdo orgânico *Build in Public* no TikTok/Instagram/YouTube Shorts, comunidades de estudos/faculdades, indicação dentro do app).
+1. **Nicho e Proposta de Valor Única:**
+   * **Público-alvo:** estudantes com tempo escasso (universitários que trabalham e estudam, vestibulandos e concurseiros).
+   * **3 Pilares Integrados:** (1) planejamento realista por tarefa (tempo estimado + prazo opcional); (2) método de foco adaptável (`Pomodoro 25/5`, `Bloco Longo 50/10` ou `Cronômetro Livre / Regressivo`); (3) histórico como prova de progresso (*estimado vs. realizado*).
+   * **Diretriz UX — Atrito Zero por Padrão:** digitar título + *Enter* cria a tarefa em 1 clique com o método padrão; prazo, tempo e tag ficam em botões rápidos opcionais abaixo.
+2. **Plataforma e Stack Inicial:** **Web App / PWA** (PC + instalação mobile) com **HTML5, CSS3, Vanilla JS, Python Flask e Supabase (PostgreSQL + Supabase Auth/RLS)** na **Vercel** (custo inicial ~R$ 0).
+3. **Matriz Free vs. Pro (validada no servidor Flask):**
+   * **Free:** `localStorage` (custo zero de banco), até 3 tags, presets `Pomodoro 25/5` e `Livre`, histórico de 7 dias + resumo semanal, tema verde-eucalipto + escuro básico.
+   * **Pro:** sincronização em nuvem (`Supabase`), tags ilimitadas, todos os métodos (`50/10`, regressivo e tempos personalizados), histórico ilimitado com comparativo *estimado vs. real* + visão mensal, 12 temas + sons extras.
+4. **Precificação:** Mensal R$ 12,90–14,90 | Anual R$ 89,90–99,90 | Oferta de Fundador (30–50 vagas): R$ 59,90/ano ou R$ 9,90/mês.
+5. **Cronograma PERT/CPM e Kanban:** 16 atividades (`A` a `P`) desdobradas em **45 cartões (`A1` a `P2`)**, com caminho crítico de **93 dias úteis** e esforço solo total de **117 dias úteis** (detalhado em `GEMINI.md`).

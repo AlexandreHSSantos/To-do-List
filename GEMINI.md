@@ -1,6 +1,6 @@
 # Contexto do Estudante e Diretrizes para Agentes de IA (`GEMINI.md`)
 
-> **Última atualização:** 14 de Dezembro de 2026  
+> **Última atualização:** 15 de Dezembro de 2026  
 > **Repositório:** `To-do-List` — Projeto **To Do Focus** (`https://github.com/AlexandreHSSantos/To-do-List`)  
 > **Autor:** Alexandre Henrique Souza Santos (Alex) — 18 anos, Trindade/Goiânia (GO)
 
@@ -44,11 +44,11 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
 
 ## 3. Arquitetura de Branches e Estado Atual do Repositório (`To-do-List`)
 
-* **`fase-1-html-css` *(ativa agora — commit `d867f7a`)*:**
-  * `To-do-List_Site/index.html` (110 linhas): estrutura limpa (3 abas `#aba-principal`, `#aba-historico`, `#aba-conta`, timer, formulário de tarefas e barra inferior com `data-aba`).
-  * `To-do-List_Site/CSS/Styles.css` (146 linhas): paleta verde-eucalipto (`#4f665e`, `#d8d9e0`, `#263f39`, `#152420`), Flexbox, Grid (`1.6fr 1fr`), barra fixa e responsividade. **Pendência única:** linha 101 `font-weight: 600px` → `600`.
+* **`fase-1-html-css` *(ativa agora — pronta para merge na `main`)*:**
+  * `To-do-List_Site/index.html` (111 linhas): estrutura limpa (3 abas `#aba-principal`, `#aba-historico`, `#aba-conta`, favicon PNG em `imgs/favicons/`, timer, formulário de tarefas e barra inferior com `data-aba`).
+  * `To-do-List_Site/CSS/Styles.css` (148 linhas): paleta verde-eucalipto (`#4f665e`, `#d8d9e0`, `#263f39`, `#152420`, `--cor-texto-fundo: #f2f5f3`), `font-weight: 600` corrigido, Flexbox, Grid (`1.6fr 1fr`), barra fixa e responsividade.
   * `To-do-List_Site/Scripts.js`: vazio (pronto para a Atividade C / Fase 2).
-* **`main` (`afb35c7`):** aguardando merge da `fase-1-html-css` após o ajuste da linha 101.
+* **`main` (`afb35c7`):** pronta para receber o merge/PR da `fase-1-html-css` (Cartão `A2`).
 * **`CSS-e-Javascript-pré-montado` (`4f73af9`):** protótipo completo mantido apenas como referência visual/funcional (12 temas, Web Audio API, Toast).
 
 ### Contrato JSON Evoluído para o MVP 1.0
@@ -77,11 +77,11 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
 
 ### Fase 1 — Até o Marco 1 (`M1`: Versão Free Local Funcional — 32d críticos)
 * **Atividade A — Fechar Fase 1 e Contrato de Dados (`Crítico` | 4d):**
-  * [ ] **A1:** Corrigir `font-weight: 600px` → `600` na linha 101 de `To-do-List_Site/CSS/Styles.css`. *(Cartão atual)*
-  * [ ] **A2:** Atualizar `GEMINI.md`, dar commit e fazer merge de `fase-1-html-css` na `main` + `git push`.
-  * [ ] **A3:** Consolidar o contrato JSON do MVP no `CONTEXTO_PROJETO.md` e `GEMINI.md`.
+  * [x] **A1:** Corrigir `font-weight: 600px` → `600` na linha 101 de `To-do-List_Site/CSS/Styles.css` (e ajustes finais de favicon e contraste).
+  * [x] **A2:** Atualizar `GEMINI.md`, dar commit e fazer merge de `fase-1-html-css` na `main` + `git push`.
+  * [x] **A3:** Consolidar o contrato JSON do MVP no `CONTEXTO_PROJETO.md` e `GEMINI.md`.
 * **Atividade B — HTML e CSS dos Diferenciais do MVP (`Crítico` | 6d):**
-  * [ ] **B1:** Formulário com atrito zero (título + Enter cria na hora; botões rápidos opcionais de prazo, tempo e tag logo abaixo).
+  * [ ] **B1:** Formulário com atrito zero (título + Enter cria na hora; botões rápidos opcionais de prazo, tempo e tag logo abaixo). *(Próximo cartão)*
   * [ ] **B2:** Seletor visual de método no cartão do timer (`Pomodoro 25/5`, `Bloco 50/10`, `Livre / Regressivo`).
   * [ ] **B3:** Blocos/modais visuais de Login/Cadastro e comparativo Free vs. Pro na aba Conta (responsivo `< 768px`).
 * **Atividade C — JavaScript Parte 1: SPA e CRUD Local (`Crítico` | 8d):**

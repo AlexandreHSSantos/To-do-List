@@ -83,10 +83,49 @@ body {
 
 #form-tarefa {
     display: flex;
-    gap: 8px;
+    flex-direction: column;
+    gap: 10px;
     margin: 16px 0;
 }
 
+.linha-principal-tarefa {
+    display: flex;
+    gap: 8px;
+}
+
+.opcoes-rapidas-tarefa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.chip-opcao {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(28, 63, 57, 0.2);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--cor-texto);
+    cursor: pointer;
+}
+
+.chip-opcao select, .chip-opcao input {
+    border: none;
+    background: transparent;
+    color: var(--cor-texto);
+    font-size: 0.85rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.chip-opcao:focus-within {
+    border: var(--cor-destaque);
+    background-color: #FFFFFF;
+}
 #input-tarefa {
     flex: 1;
     padding: 10px 12px;

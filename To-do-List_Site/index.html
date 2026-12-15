@@ -42,9 +42,37 @@
                 <section id="cartao-tarefas" class="cartao">
                     <h2>Suas Tarefas</h2>
                     <form id="form-tarefa">
-                    <input type="text" id="input-tarefa" placeholder="Digite uma nova tarefa..." required>
-                    <button type="submit">Adicionar</button>
+                        
+                        <div class="linha-principal-tarefa">
+                        <input type="text" id="input-tarefa" placeholder="Digite uma nova tarefa..." required>
+                        <button type="submit">Adicionar</button>
+                        </div>
+
+                        <div class="opcoes-rapidas-tarefa">
+                            <label class="chip-opcao" title="Tempo estimado">
+                                <span>⏱️</span>
+                                <select id="input-tempo" aria-label="Tempo estimado">
+                                    <option value="25" selected>25min</option>
+                                    <option value="15">15 min</option>
+                                    <option value="50">50 min</option>
+                                    <option value="60">60 min</option>
+                                    <option value="90">90 min</option>
+                                </select>
+                            </label>
+
+                            <label class="chip-opcao" title="Prazo opcional">
+                                <span>🗓️</span>
+                                <input type="date" id="input-prazo" aria-label="Prazo opcional">
+                            </label>
+
+                            <label class="chip-opcao" title="Matéria ou tag">
+                                <span>🏷️</span>
+                                <input type="text" id="input-tag" list="lista-tags-sugeridas" placeholder="Matéria/Trabalho (opcional)" maxlength="20" aria-label="Matéria ou tag">
+                            </label>
+                            <datalist id="lista-tags-sugeridas"></datalist>
+                        </div>
                     </form>
+                    
                     <ul id="lista-tarefas"></ul>
                 </section>
 

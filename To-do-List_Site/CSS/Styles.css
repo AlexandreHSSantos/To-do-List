@@ -74,6 +74,11 @@ body {
     text-align: center;
 }
 
+#tarefa-ativa {
+    color: var(--cor-texto-suave);
+    font-size: 0.95rem;
+}
+
 /* 8. BOTÕES E FORMULÁRIO COM FLEXBOX */
 .botoes-timer {
     display: flex;
@@ -157,6 +162,55 @@ button:hover {
     align-items: center;
 }
 
+/* 8.1. SELETOR DE MÉTODO DE FOCO (CARTÃO DO TIMER) */
+.seletor-metodo {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 18px;
+    background-color: rgba(38, 63, 57, 0.1);
+    border-radius: 999px;
+}
+
+.btn-metodo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    background-color: transparent;
+    color: var(--cor-texto-suave);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-metodo:hover {
+    background-color: rgba(38, 63, 57, 0.12);
+    opacity: 1;
+}
+
+.btn-metodo.ativo {
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+}
+
+.badge-pro {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-texto-fundo);
+}
+
+.btn-metodo.ativo .badge-pro {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+}
+
 /* 9. BARRA DE NAVEGAÇÃO INFERIOR FIXA */
 .navegacao-inferior {
     position: fixed;
@@ -185,5 +239,15 @@ button:hover {
 @media (max-width: 768px) {
     #aba-principal.ativa {
         grid-template-columns: 1fr;
+    }
+
+    .seletor-metodo {
+        display: flex;
+        border-radius: 16px;
+    }
+
+    .btn-metodo {
+        flex: 1 1 auto;
+        justify-content: center;
     }
 }

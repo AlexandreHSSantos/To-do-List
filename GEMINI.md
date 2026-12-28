@@ -1,6 +1,6 @@
 # Contexto do Estudante e Diretrizes para Agentes de IA (`GEMINI.md`)
 
-> **Última atualização:** 26 de Dezembro de 2026  
+> **Última atualização:** 28 de Dezembro de 2026  
 > **Repositório:** `To-do-List` — Projeto **To Do Focus** (`https://github.com/AlexandreHSSantos/To-do-List`)  
 > **Autor:** Alexandre Henrique Souza Santos (Alex) — 18 anos, Trindade/Goiânia (GO)
 
@@ -44,11 +44,11 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
 
 ## 3. Arquitetura de Branches e Estado Atual do Repositório (`To-do-List`)
 
-* **`Etapa-B` (*branch de desenvolvimento atual — Atividade B concluída, pronta para commit e PR/merge na `main`*):**
+* **`Etapa-C` (*branch de desenvolvimento atual — Atividade C em andamento*):**
   * `To-do-List_Site/index.html`: **B1** (formulário `#form-tarefa` com atrito zero + chips), **B2** (seletor `.seletor-metodo` com os 4 métodos `data-metodo`) e **B3** (aba `#aba-conta` completa com Login/Cadastro, Preferências e comparativo Free vs. Pro).
   * `To-do-List_Site/CSS/Styles.css`: paleta verde-eucalipto, Flexbox, Grid responsivo (`#aba-principal`, `.grade-conta`, `.grade-planos`), barra fixa, chips `.chip-opcao`, seletor `.seletor-metodo`, cartões da aba Conta e responsividade `< 768px`.
-  * `To-do-List_Site/Scripts.js`: vazio (pronto para a Atividade `C` — JavaScript).
-* **`main` (`461d5c8`):** estável com o merge da `fase-1-html-css` (PR #1 — Atividade `A` concluída).
+  * `To-do-List_Site/Scripts.js`: em branco — iniciando **C1** (mão na massa pelo Alex).
+* **`main` (`01a5e64`):** estável com o merge da `Etapa-B` (PR #2 — Atividades `A` e `B` concluídas).
 * **`fase-1-html-css` (`de69ba9`):** branch da Fase 1 já mergeada na `main`.
 * **`CSS-e-Javascript-pré-montado` (`4f73af9`):** protótipo completo mantido apenas como referência visual/funcional (12 temas, Web Audio API, Toast).
 
@@ -86,7 +86,7 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
   * [x] **B2:** Seletor visual de método no cartão do timer (`Pomodoro 25/5`, `Bloco 50/10`, `Livre`, `Regressivo`).
   * [x] **B3:** Blocos/modais visuais de Login/Cadastro e comparativo Free vs. Pro na aba Conta (responsivo `< 768px`).
 * **Atividade C — JavaScript Parte 1: SPA e CRUD Local (`Crítico` | 8d):**
-  * [ ] **C1:** Navegação SPA entre as 3 abas via `data-aba` e `addEventListener`. *(Próximo cartão)*
+  * [ ] **C1:** Navegação SPA entre as 3 abas via `data-aba` e `addEventListener`. *(Em andamento)*
   * [ ] **C2:** CRUD básico de tarefas em memória (`preventDefault()`, renderizar `<li>`, concluir e excluir).
   * [ ] **C3:** Conectar prazo opcional, tempo estimado e trava de até 3 tags/matérias no modo Free.
   * [ ] **C4:** Persistência automática de tarefas e tags no `localStorage`.
@@ -149,6 +149,6 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
 
 1. **Mentoria calibrada por assunto (sem burocratizar nem virar "caixa preta"):**
    * **HTML e CSS (interface/visual):** entregar a estrutura e o CSS limpos em ritmo ágil, **sem explicações linha por linha de sintaxe**, destacando apenas os **conceitos estruturais fundamentais** em jogo (Box Model, Flexbox, Grid, responsividade, semântica, cascata/especificidade) e como o HTML vai conversar com o JS depois.
-   * **Terreno novo (JavaScript assíncrono, Flask, SQL/Supabase, JWT, Webhooks):** manter foco didático no **raciocínio, fluxo de dados e segurança**, sem "código no escuro" e sem micro-passos excessivamente lentos — garantindo que o Alex compreenda a arquitetura e saiba depurar.
+   * **Terreno novo (JavaScript, Flask, SQL/Supabase, JWT, Webhooks):** ensino tranquilo e mão na massa — fazer pontes explícitas com **Python** (listas/arrays, dicts/objetos, `def`/funções, loops), explicar os blocos antes, deixar o **Alex escrever no arquivo** e depois revisar/testar no Console (F12). Sem "código no escuro".
 2. **Segurança inegociável:** Garanta `.gitignore` antes de qualquer `.env` e nunca versione chaves secretas (`SUPABASE_SERVICE_ROLE_KEY`, tokens de gateway).
 3. **Atualização contínua (PC ↔ Notebook):** Ao concluir qualquer cartão (`A1` a `P2`), marque `[x]`, atualize o ponto de parada neste `GEMINI.md` e suba via Git para manter a memória sincronizada entre o computador de mesa, o notebook e o NotebookLM.

@@ -235,9 +235,221 @@ button:hover {
     color: #FFFFFF;
 }
 
+/* 9.1. ABA CONTA: LOGIN/CADASTRO, PREFERÊNCIAS E PLANOS FREE VS. PRO */
+#aba-conta.ativa {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.cabecalho-aba {
+    color: var(--cor-texto-fundo);
+}
+
+.cabecalho-aba p {
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
+.grade-conta,
+.grade-planos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.topo-cartao-conta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.badge-plano {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: rgba(38, 63, 57, 0.14);
+    color: var(--cor-destaque);
+}
+
+.seletor-auth {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    margin-bottom: 16px;
+    background-color: rgba(38, 63, 57, 0.1);
+    border-radius: 10px;
+}
+
+.btn-auth-aba {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    background-color: transparent;
+    color: var(--cor-texto-suave);
+}
+
+.btn-auth-aba.ativo {
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+}
+
+.form-conta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-form[hidden] {
+    display: none;
+}
+
+.campo-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+}
+
+.campo-form input {
+    padding: 10px 12px;
+    border: 1px solid rgba(38, 63, 57, 0.25);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.75);
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.campo-form input:focus {
+    outline: 2px solid var(--cor-destaque);
+    background-color: #FFFFFF;
+}
+
+.opcao-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.opcao-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--cor-destaque);
+}
+
+.nota-conta {
+    margin-top: 14px;
+    font-size: 0.82rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.4;
+}
+
+.secao-planos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card-plano {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.card-plano-destaque {
+    border: 2px solid var(--cor-destaque);
+    background-color: #e6e9ec;
+}
+
+.selo-recomendado {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.topo-plano h4 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.2rem;
+}
+
+.preco-plano {
+    margin: 10px 0 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.preco-plano strong {
+    font-size: 2rem;
+    color: var(--cor-destaque);
+}
+
+.preco-plano span,
+.subtitulo-plano {
+    font-size: 0.88rem;
+    color: var(--cor-texto-suave);
+}
+
+.lista-beneficios {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.92rem;
+}
+
+.lista-beneficios li::before {
+    content: "✓ ";
+    font-weight: 700;
+    color: var(--cor-destaque);
+}
+
+.acoes-plano {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--cor-destaque);
+    border: 1px solid var(--cor-destaque);
+}
+
+.btn-secundario:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 /* 10. RESPONSIVIDADE (CELULAR / TELA ESTREITA) */
 @media (max-width: 768px) {
-    #aba-principal.ativa {
+    #aba-principal.ativa,
+    .grade-conta,
+    .grade-planos {
         grid-template-columns: 1fr;
     }
 

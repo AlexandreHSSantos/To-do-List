@@ -44,9 +44,9 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
 
 ## 3. Arquitetura de Branches e Estado Atual do Repositório (`To-do-List`)
 
-* **`Etapa-B` (*branch de desenvolvimento atual*):**
-  * `To-do-List_Site/index.html` (145 linhas): base da `main` + **Cartão `B1`** (formulário `#form-tarefa` com atrito zero e chips opcionais de tempo, prazo e tag) + **Cartão `B2`** (seletor `.seletor-metodo` com `Pomodoro 25/5`, `50/10 PRO`, `Livre` e `Regressivo PRO` usando `data-metodo`).
-  * `To-do-List_Site/CSS/Styles.css` (249 linhas): paleta verde-eucalipto, Flexbox, Grid (`1.6fr 1fr`), barra fixa, chips `.chip-opcao`, seletor `.seletor-metodo` + `.badge-pro` e responsividade `< 768px`.
+* **`Etapa-B` (*branch de desenvolvimento atual — Atividade B concluída, pronta para commit e PR/merge na `main`*):**
+  * `To-do-List_Site/index.html`: **B1** (formulário `#form-tarefa` com atrito zero + chips), **B2** (seletor `.seletor-metodo` com os 4 métodos `data-metodo`) e **B3** (aba `#aba-conta` completa com Login/Cadastro, Preferências e comparativo Free vs. Pro).
+  * `To-do-List_Site/CSS/Styles.css`: paleta verde-eucalipto, Flexbox, Grid responsivo (`#aba-principal`, `.grade-conta`, `.grade-planos`), barra fixa, chips `.chip-opcao`, seletor `.seletor-metodo`, cartões da aba Conta e responsividade `< 768px`.
   * `To-do-List_Site/Scripts.js`: vazio (pronto para a Atividade `C` — JavaScript).
 * **`main` (`461d5c8`):** estável com o merge da `fase-1-html-css` (PR #1 — Atividade `A` concluída).
 * **`fase-1-html-css` (`de69ba9`):** branch da Fase 1 já mergeada na `main`.
@@ -84,9 +84,9 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
 * **Atividade B — HTML e CSS dos Diferenciais do MVP (`Crítico` | 6d):**
   * [x] **B1:** Formulário com atrito zero (título + Enter cria na hora; botões rápidos opcionais de prazo, tempo e tag logo abaixo) — *concluído na branch `Etapa-B` (`404dc6f`)*.
   * [x] **B2:** Seletor visual de método no cartão do timer (`Pomodoro 25/5`, `Bloco 50/10`, `Livre`, `Regressivo`).
-  * [ ] **B3:** Blocos/modais visuais de Login/Cadastro e comparativo Free vs. Pro na aba Conta (responsivo `< 768px`). *(Próximo cartão)*
+  * [x] **B3:** Blocos/modais visuais de Login/Cadastro e comparativo Free vs. Pro na aba Conta (responsivo `< 768px`).
 * **Atividade C — JavaScript Parte 1: SPA e CRUD Local (`Crítico` | 8d):**
-  * [ ] **C1:** Navegação SPA entre as 3 abas via `data-aba` e `addEventListener`.
+  * [ ] **C1:** Navegação SPA entre as 3 abas via `data-aba` e `addEventListener`. *(Próximo cartão)*
   * [ ] **C2:** CRUD básico de tarefas em memória (`preventDefault()`, renderizar `<li>`, concluir e excluir).
   * [ ] **C3:** Conectar prazo opcional, tempo estimado e trava de até 3 tags/matérias no modo Free.
   * [ ] **C4:** Persistência automática de tarefas e tags no `localStorage`.

@@ -122,16 +122,131 @@
 
             <section id="aba-conta" class="aba">
 
-                <h2>To Do Focus - Conta e Configurações</h2>
-                <p>Suas melhores configurações para focar</p>
+                <header class="cabecalho-aba">
+                    <h2>Conta e Configurações</h2>
+                    <p>Gerencie seu acesso, preferências de foco e plano</p>
+                </header>
 
-                <div id="configuracao-conta" class="config-conta">
-                    <div id="dados-usuario">
-                        <p id="nome">Estudante</p>
-                        
-                    </div>
-                    
+                <div class="grade-conta">
+
+                    <!-- BLOCO DE LOGIN / CADASTRO -->
+                    <section id="cartao-auth" class="cartao">
+                        <div class="topo-cartao-conta">
+                            <h3>Sua Conta</h3>
+                            <span id="badge-plano-atual" class="badge-plano">Plano Free</span>
+                        </div>
+
+                        <div class="seletor-auth" role="tablist" aria-label="Modo de acesso">
+                            <button type="button" class="btn-auth-aba ativo" data-modo-auth="login">Entrar</button>
+                            <button type="button" class="btn-auth-aba" data-modo-auth="cadastro">Criar conta</button>
+                        </div>
+
+                        <form id="form-auth" class="form-conta">
+                            <div class="campo-form" data-apenas-cadastro hidden>
+                                <label for="auth-nome">Nome</label>
+                                <input type="text" id="auth-nome" placeholder="Como prefere ser chamado">
+                            </div>
+
+                            <div class="campo-form">
+                                <label for="auth-email">E-mail</label>
+                                <input type="email" id="auth-email" placeholder="voce@exemplo.com" required>
+                            </div>
+
+                            <div class="campo-form">
+                                <label for="auth-senha">Senha</label>
+                                <input type="password" id="auth-senha" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                            </div>
+
+                            <button type="submit" id="btn-auth-submit">Entrar na conta</button>
+                        </form>
+
+                        <p class="nota-conta">No plano Free você pode usar o app sem login — seus dados ficam salvos neste navegador.</p>
+                    </section>
+
+                    <!-- BLOCO DE PREFERÊNCIAS LOCAIS (PRONTO PARA ETAPA E3) -->
+                    <section id="cartao-preferencias" class="cartao">
+                        <h3>Preferências de Foco</h3>
+
+                        <form id="form-preferencias" class="form-conta">
+                            <div class="campo-form">
+                                <label for="config-nome">Nome de exibição</label>
+                                <input type="text" id="config-nome" value="Estudante" maxlength="30">
+                            </div>
+
+                            <div class="campo-form">
+                                <label for="config-meta">Meta diária (minutos)</label>
+                                <input type="number" id="config-meta" value="100" min="15" max="720" step="5">
+                            </div>
+
+                            <label class="opcao-check">
+                                <input type="checkbox" id="config-som" checked>
+                                <span>Ativar alarme sonoro ao finalizar ciclo</span>
+                            </label>
+
+                            <label class="opcao-check">
+                                <input type="checkbox" id="config-tema-escuro">
+                                <span>Usar modo escuro básico</span>
+                            </label>
+
+                            <button type="submit" id="btn-salvar-preferencias">Salvar preferências</button>
+                        </form>
+                    </section>
+
                 </div>
+
+                <!-- COMPARATIVO FREE VS. PRO -->
+                <section id="secao-planos" class="secao-planos" aria-labelledby="titulo-planos">
+                    <header class="cabecalho-aba">
+                        <h3 id="titulo-planos">Planos: Free vs. Pro</h3>
+                        <p>Comece de graça no navegador e desbloqueie a nuvem quando quiser evoluir</p>
+                    </header>
+
+                    <div class="grade-planos">
+
+                        <article class="cartao card-plano">
+                            <div class="topo-plano">
+                                <h4>Free</h4>
+                                <p class="preco-plano"><strong>R$ 0</strong><span>/mês</span></p>
+                                <p class="subtitulo-plano">Ideal para começar sem atrito</p>
+                            </div>
+
+                            <ul class="lista-beneficios">
+                                <li>Armazenamento local neste navegador</li>
+                                <li>Até 3 tags / matérias</li>
+                                <li>Métodos Pomodoro 25/5 e Livre</li>
+                                <li>Histórico dos últimos 7 dias</li>
+                                <li>Tema padrão + modo escuro básico</li>
+                            </ul>
+
+                            <button type="button" class="btn-secundario" disabled>Seu plano atual</button>
+                        </article>
+
+                        <article class="cartao card-plano card-plano-destaque">
+                            <span class="selo-recomendado">Oferta de Fundador</span>
+
+                            <div class="topo-plano">
+                                <h4>Pro <span class="badge-pro">PRO</span></h4>
+                                <p class="preco-plano"><strong>R$ 59,90</strong><span>/ano</span></p>
+                                <p class="subtitulo-plano">Ou R$ 9,90/mês nas primeiras vagas</p>
+                            </div>
+
+                            <ul class="lista-beneficios">
+                                <li>Sincronização automática PC ↔ celular (nuvem)</li>
+                                <li>Tags e matérias ilimitadas</li>
+                                <li>Todos os métodos (50/10, Regressivo e personalizados)</li>
+                                <li>Histórico ilimitado + estimado vs. real</li>
+                                <li>Todos os 12 temas + sons extras de alarme</li>
+                            </ul>
+
+                            <div class="acoes-plano">
+                                <button type="button" id="btn-assinar-anual" data-plano="pro_anual">Assinar Anual</button>
+                                <button type="button" id="btn-assinar-mensal" class="btn-secundario" data-plano="pro_mensal">Assinar Mensal</button>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
             </section>
         </main>
 

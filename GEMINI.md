@@ -1,6 +1,6 @@
 # Contexto do Estudante e Diretrizes para Agentes de IA (`GEMINI.md`)
 
-> **Última atualização:** 15 de Dezembro de 2026  
+> **Última atualização:** 26 de Dezembro de 2026  
 > **Repositório:** `To-do-List` — Projeto **To Do Focus** (`https://github.com/AlexandreHSSantos/To-do-List`)  
 > **Autor:** Alexandre Henrique Souza Santos (Alex) — 18 anos, Trindade/Goiânia (GO)
 
@@ -44,11 +44,12 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
 
 ## 3. Arquitetura de Branches e Estado Atual do Repositório (`To-do-List`)
 
-* **`fase-1-html-css` *(ativa agora — pronta para merge na `main`)*:**
-  * `To-do-List_Site/index.html` (111 linhas): estrutura limpa (3 abas `#aba-principal`, `#aba-historico`, `#aba-conta`, favicon PNG em `imgs/favicons/`, timer, formulário de tarefas e barra inferior com `data-aba`).
-  * `To-do-List_Site/CSS/Styles.css` (148 linhas): paleta verde-eucalipto (`#4f665e`, `#d8d9e0`, `#263f39`, `#152420`, `--cor-texto-fundo: #f2f5f3`), `font-weight: 600` corrigido, Flexbox, Grid (`1.6fr 1fr`), barra fixa e responsividade.
-  * `To-do-List_Site/Scripts.js`: vazio (pronto para a Atividade C / Fase 2).
-* **`main` (`afb35c7`):** pronta para receber o merge/PR da `fase-1-html-css` (Cartão `A2`).
+* **`Etapa-B` (*branch de desenvolvimento atual — Atividade B concluída, pronta para commit e PR/merge na `main`*):**
+  * `To-do-List_Site/index.html`: **B1** (formulário `#form-tarefa` com atrito zero + chips), **B2** (seletor `.seletor-metodo` com os 4 métodos `data-metodo`) e **B3** (aba `#aba-conta` completa com Login/Cadastro, Preferências e comparativo Free vs. Pro).
+  * `To-do-List_Site/CSS/Styles.css`: paleta verde-eucalipto, Flexbox, Grid responsivo (`#aba-principal`, `.grade-conta`, `.grade-planos`), barra fixa, chips `.chip-opcao`, seletor `.seletor-metodo`, cartões da aba Conta e responsividade `< 768px`.
+  * `To-do-List_Site/Scripts.js`: vazio (pronto para a Atividade `C` — JavaScript).
+* **`main` (`461d5c8`):** estável com o merge da `fase-1-html-css` (PR #1 — Atividade `A` concluída).
+* **`fase-1-html-css` (`de69ba9`):** branch da Fase 1 já mergeada na `main`.
 * **`CSS-e-Javascript-pré-montado` (`4f73af9`):** protótipo completo mantido apenas como referência visual/funcional (12 temas, Web Audio API, Toast).
 
 ### Contrato JSON Evoluído para o MVP 1.0
@@ -81,11 +82,11 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
   * [x] **A2:** Atualizar `GEMINI.md`, dar commit e fazer merge de `fase-1-html-css` na `main` + `git push`.
   * [x] **A3:** Consolidar o contrato JSON do MVP no `CONTEXTO_PROJETO.md` e `GEMINI.md`.
 * **Atividade B — HTML e CSS dos Diferenciais do MVP (`Crítico` | 6d):**
-  * [ ] **B1:** Formulário com atrito zero (título + Enter cria na hora; botões rápidos opcionais de prazo, tempo e tag logo abaixo). *(Próximo cartão)*
-  * [ ] **B2:** Seletor visual de método no cartão do timer (`Pomodoro 25/5`, `Bloco 50/10`, `Livre / Regressivo`).
-  * [ ] **B3:** Blocos/modais visuais de Login/Cadastro e comparativo Free vs. Pro na aba Conta (responsivo `< 768px`).
+  * [x] **B1:** Formulário com atrito zero (título + Enter cria na hora; botões rápidos opcionais de prazo, tempo e tag logo abaixo) — *concluído na branch `Etapa-B` (`404dc6f`)*.
+  * [x] **B2:** Seletor visual de método no cartão do timer (`Pomodoro 25/5`, `Bloco 50/10`, `Livre`, `Regressivo`).
+  * [x] **B3:** Blocos/modais visuais de Login/Cadastro e comparativo Free vs. Pro na aba Conta (responsivo `< 768px`).
 * **Atividade C — JavaScript Parte 1: SPA e CRUD Local (`Crítico` | 8d):**
-  * [ ] **C1:** Navegação SPA entre as 3 abas via `data-aba` e `addEventListener`.
+  * [ ] **C1:** Navegação SPA entre as 3 abas via `data-aba` e `addEventListener`. *(Próximo cartão)*
   * [ ] **C2:** CRUD básico de tarefas em memória (`preventDefault()`, renderizar `<li>`, concluir e excluir).
   * [ ] **C3:** Conectar prazo opcional, tempo estimado e trava de até 3 tags/matérias no modo Free.
   * [ ] **C4:** Persistência automática de tarefas e tags no `localStorage`.
@@ -146,6 +147,8 @@ Este arquivo fornece contexto persistente para o **Antigravity / Gemini** entre 
 
 ## 5. Diretrizes Pedagógicas e Protocolo de Sincronização
 
-1. **Mentoria ativa sem "código no escuro":** Como o Alex ainda está aprendendo JavaScript assíncrono, Flask, SQL/Supabase, JWT e Webhooks, explique cada conceito e trecho antes de implementar. Nunca gere blocos gigantes prontos sem que ele compreenda o porquê de cada linha.
+1. **Mentoria calibrada por assunto (sem burocratizar nem virar "caixa preta"):**
+   * **HTML e CSS (interface/visual):** entregar a estrutura e o CSS limpos em ritmo ágil, **sem explicações linha por linha de sintaxe**, destacando apenas os **conceitos estruturais fundamentais** em jogo (Box Model, Flexbox, Grid, responsividade, semântica, cascata/especificidade) e como o HTML vai conversar com o JS depois.
+   * **Terreno novo (JavaScript assíncrono, Flask, SQL/Supabase, JWT, Webhooks):** manter foco didático no **raciocínio, fluxo de dados e segurança**, sem "código no escuro" e sem micro-passos excessivamente lentos — garantindo que o Alex compreenda a arquitetura e saiba depurar.
 2. **Segurança inegociável:** Garanta `.gitignore` antes de qualquer `.env` e nunca versione chaves secretas (`SUPABASE_SERVICE_ROLE_KEY`, tokens de gateway).
 3. **Atualização contínua (PC ↔ Notebook):** Ao concluir qualquer cartão (`A1` a `P2`), marque `[x]`, atualize o ponto de parada neste `GEMINI.md` e suba via Git para manter a memória sincronizada entre o computador de mesa, o notebook e o NotebookLM.

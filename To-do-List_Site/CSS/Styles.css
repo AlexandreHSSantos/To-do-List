@@ -74,6 +74,11 @@ body {
     text-align: center;
 }
 
+#tarefa-ativa {
+    color: var(--cor-texto-suave);
+    font-size: 0.95rem;
+}
+
 /* 8. BOTÕES E FORMULÁRIO COM FLEXBOX */
 .botoes-timer {
     display: flex;
@@ -83,8 +88,48 @@ body {
 
 #form-tarefa {
     display: flex;
-    gap: 8px;
+    flex-direction: column;
+    gap: 10px;
     margin: 16px 0;
+}
+
+.linha-principal-tarefa {
+    display: flex;
+    gap: 8px;
+}
+
+.opcoes-rapidas-tarefa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.chip-opcao {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(28, 63, 57, 0.2);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--cor-texto);
+    cursor: pointer;
+}
+
+.chip-opcao select, .chip-opcao input {
+    border: none;
+    background: transparent;
+    color: var(--cor-texto);
+    font-size: 0.85rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.chip-opcao:focus-within {
+    border-color: var(--cor-destaque);
+    background-color: #FFFFFF;
 }
 
 #input-tarefa {
@@ -93,6 +138,7 @@ body {
     border: 1px solid #DDD;
     border-radius: 8px;
     font-size: 1rem;
+    min-width: 0;
 }
 
 button {
@@ -114,6 +160,55 @@ button:hover {
     padding: 8px;
     display: flex;
     align-items: center;
+}
+
+/* 8.1. SELETOR DE MÉTODO DE FOCO (CARTÃO DO TIMER) */
+.seletor-metodo {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 18px;
+    background-color: rgba(38, 63, 57, 0.1);
+    border-radius: 999px;
+}
+
+.btn-metodo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    background-color: transparent;
+    color: var(--cor-texto-suave);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-metodo:hover {
+    background-color: rgba(38, 63, 57, 0.12);
+    opacity: 1;
+}
+
+.btn-metodo.ativo {
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+}
+
+.badge-pro {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-texto-fundo);
+}
+
+.btn-metodo.ativo .badge-pro {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
 }
 
 /* 9. BARRA DE NAVEGAÇÃO INFERIOR FIXA */
@@ -140,9 +235,231 @@ button:hover {
     color: #FFFFFF;
 }
 
+/* 9.1. ABA CONTA: LOGIN/CADASTRO, PREFERÊNCIAS E PLANOS FREE VS. PRO */
+#aba-conta.ativa {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.cabecalho-aba {
+    color: var(--cor-texto-fundo);
+}
+
+.cabecalho-aba p {
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
+.grade-conta,
+.grade-planos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.topo-cartao-conta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.badge-plano {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: rgba(38, 63, 57, 0.14);
+    color: var(--cor-destaque);
+}
+
+.seletor-auth {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    margin-bottom: 16px;
+    background-color: rgba(38, 63, 57, 0.1);
+    border-radius: 10px;
+}
+
+.btn-auth-aba {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    background-color: transparent;
+    color: var(--cor-texto-suave);
+}
+
+.btn-auth-aba.ativo {
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+}
+
+.form-conta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-form[hidden] {
+    display: none;
+}
+
+.campo-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+}
+
+.campo-form input {
+    padding: 10px 12px;
+    border: 1px solid rgba(38, 63, 57, 0.25);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.75);
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.campo-form input:focus {
+    outline: 2px solid var(--cor-destaque);
+    background-color: #FFFFFF;
+}
+
+.opcao-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.opcao-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--cor-destaque);
+}
+
+.nota-conta {
+    margin-top: 14px;
+    font-size: 0.82rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.4;
+}
+
+.secao-planos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card-plano {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.card-plano-destaque {
+    border: 2px solid var(--cor-destaque);
+    background-color: #e6e9ec;
+}
+
+.selo-recomendado {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.topo-plano h4 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.2rem;
+}
+
+.preco-plano {
+    margin: 10px 0 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.preco-plano strong {
+    font-size: 2rem;
+    color: var(--cor-destaque);
+}
+
+.preco-plano span,
+.subtitulo-plano {
+    font-size: 0.88rem;
+    color: var(--cor-texto-suave);
+}
+
+.lista-beneficios {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.92rem;
+}
+
+.lista-beneficios li::before {
+    content: "✓ ";
+    font-weight: 700;
+    color: var(--cor-destaque);
+}
+
+.acoes-plano {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--cor-destaque);
+    border: 1px solid var(--cor-destaque);
+}
+
+.btn-secundario:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 /* 10. RESPONSIVIDADE (CELULAR / TELA ESTREITA) */
 @media (max-width: 768px) {
-    #aba-principal.ativa {
+    #aba-principal.ativa,
+    .grade-conta,
+    .grade-planos {
         grid-template-columns: 1fr;
+    }
+
+    .seletor-metodo {
+        display: flex;
+        border-radius: 16px;
+    }
+
+    .btn-metodo {
+        flex: 1 1 auto;
+        justify-content: center;
     }
 }
